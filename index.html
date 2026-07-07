@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>老渔家·邻海佳宴 · 全品牌运营升级方案</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #1a1a1a; color: #f5f2ed; line-height: 1.8; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #0d0d0d 0%, #1a0a40 30%, #0d1a2e 100%);
+  min-height: 75vh; display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden; text-align: center;
+  padding: 80px 20px;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(0,105,148,0.12) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 50%, rgba(204,170,68,0.08) 0%, transparent 50%);
+}
+.hero-content { position: relative; z-index: 1; max-width: 800px; }
+.hero-label {
+  font-size: 13px; letter-spacing: 5px; color: #5BC0EB;
+  border: 1px solid #5BC0EB; display: inline-block; padding: 6px 20px; margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: clamp(32px,5.5vw,56px); font-weight: 900;
+  color: #FDF6EC; margin-bottom: 12px; line-height: 1.15;
+}
+.hero h1 .gold { color: #F0B429; }
+.hero h1 .blue { color: #5BC0EB; }
+.hero .subtitle {
+  font-size: clamp(15px,2vw,20px); color: #b0b8c0; font-weight: 300;
+  margin: 0 auto 28px; line-height: 1.6;
+}
+.store-tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.store-tags span {
+  background: rgba(91,192,235,0.1); border: 1px solid rgba(91,192,235,0.2);
+  padding: 8px 16px; border-radius: 20px; font-size: 13px; color: #b0c8e0;
+}
+
+/* 三店卡片 */
+.stores-showcase { padding: 60px 0; background: #0d0d0d; }
+.stores-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 20px; }
+.store-card {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px; padding: 28px; position: relative; overflow: hidden;
+}
+.store-card .badge {
+  position: absolute; top: 12px; right: 12px;
+  font-size: 11px; padding: 3px 12px; border-radius: 10px;
+}
+.store-card .badge.new { background: rgba(91,192,235,0.15); color: #5BC0EB; }
+.store-card .badge.old { background: rgba(240,180,41,0.15); color: #F0B429; }
+.store-card .badge.merge { background: rgba(156,39,176,0.15); color: #CE93D8; }
+.store-card h3 { font-size: 18px; color: #FDF6EC; margin-bottom: 4px; }
+.store-card .loc { font-size: 12px; color: #777; margin-bottom: 10px; }
+.store-card .stars { color: #F0B429; font-size: 16px; }
+.store-card .price { color: #b0b8c0; font-size: 13px; margin: 6px 0 10px; }
+.store-card p { font-size: 13px; color: #888; line-height: 1.6; }
+
+/* 模块 */
+.section { padding: 55px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.section:last-child { border-bottom: none; }
+.section-title {
+  font-size: clamp(22px,3vw,32px); font-weight: 700; color: #FDF6EC; margin-bottom: 6px;
+}
+.section-title .num { color: #5BC0EB; font-size: 0.55em; font-weight: 400; margin-right: 8px; }
+.section-desc { color: #888; font-size: 14px; margin-bottom: 28px; }
+.section-line { width: 60px; height: 3px; background: #5BC0EB; margin-bottom: 20px; }
+
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px,1fr)); gap: 18px; }
+.card {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px; padding: 26px; transition: all 0.3s;
+}
+.card:hover { background: rgba(255,255,255,0.06); border-color: rgba(91,192,235,0.15); }
+.card .icon { font-size: 30px; margin-bottom: 10px; display: block; }
+.card h3 { font-size: 17px; color: #5BC0EB; margin-bottom: 8px; }
+.card p, .card li { font-size: 13.5px; color: #b8b8b0; line-height: 1.65; }
+.card ul { list-style: none; padding: 0; }
+.card ul li { position: relative; padding-left: 16px; margin-bottom: 5px; }
+.card ul li::before { content: '▸'; position: absolute; left: 0; color: #5BC0EB; }
+
+.highlight-box {
+  background: linear-gradient(135deg, rgba(0,105,148,0.1) 0%, rgba(91,192,235,0.05) 100%);
+  border: 1px solid rgba(91,192,235,0.15); border-radius: 12px; padding: 28px; margin-top: 16px;
+}
+.highlight-box h4 { color: #5BC0EB; font-size: 15px; margin-bottom: 10px; }
+.highlight-box p, .highlight-box li { color: #b0b8c0; font-size: 13.5px; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+th, td { padding: 11px 14px; text-align: left; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+th { background: rgba(91,192,235,0.06); color: #5BC0EB; font-weight: 600; white-space: nowrap; }
+td { color: #b8b8b0; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* 时间线 */
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before {
+  content: ''; position: absolute; left: 9px; top: 4px; bottom: 4px;
+  width: 2px; background: linear-gradient(180deg, #5BC0EB, rgba(91,192,235,0.05));
+}
+.timeline-item { position: relative; margin-bottom: 24px; }
+.timeline-item::before {
+  content: ''; position: absolute; left: -22px; top: 6px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #5BC0EB; border: 2px solid #1a1a1a;
+}
+.timeline-item .tag {
+  display: inline-block; font-size: 11px; padding: 2px 10px;
+  background: rgba(91,192,235,0.12); color: #5BC0EB; border-radius: 10px; margin-bottom: 4px;
+}
+.timeline-item h4 { color: #FDF6EC; font-size: 15px; margin-bottom: 3px; }
+.timeline-item p { font-size: 13px; color: #888; }
+
+/* 聊天话术 */
+.talk-box {
+  background: rgba(240,180,41,0.04); border: 1px solid rgba(240,180,41,0.12);
+  border-radius: 12px; padding: 24px; margin: 10px 0;
+}
+.talk-box .talk-label { font-size: 12px; color: #F0B429; margin-bottom: 8px; }
+.talk-box p { font-size: 14px; color: #e0d8c8; line-height: 1.7; }
+
+.compliance-box {
+  background: rgba(244,67,54,0.05); border: 1px solid rgba(244,67,54,0.12);
+  border-radius: 10px; padding: 20px; margin: 14px 0;
+}
+.compliance-box h4 { color: #EF5350; font-size: 13px; margin-bottom: 6px; }
+.compliance-box p { font-size: 12.5px; color: #999; }
+
+/* KPI */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 14px; }
+.kpi-card {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px; padding: 22px; text-align: center;
+}
+.kpi-card .num { font-size: 32px; font-weight: 700; color: #5BC0EB; }
+.kpi-card .label { font-size: 12px; color: #888; margin-top: 4px; }
+
+.footer {
+  text-align: center; padding: 36px 20px; color: #555;
+  font-size: 12px; border-top: 1px solid rgba(255,255,255,0.03);
+}
+.footer .name { color: #5BC0EB; }
+
+@media (max-width: 768px) {
+  .hero { min-height: auto; padding: 60px 20px; }
+  .stores-grid { grid-template-columns: 1fr; }
+  .card-grid { grid-template-columns: 1fr; }
+  th, td { padding: 8px 10px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">BRAND MARKETING PLAN</div>
+    <h1>老渔家 · 邻海佳宴<br><span class="gold">全品牌</span><span class="blue">运营升级方案</span></h1>
+    <p class="subtitle">北塘古镇 · 生态城海博馆 · 滨海新区旅游海鲜餐饮矩阵<br>老店评分沉淀 + 新店美团收银 + 全渠道线上营销</p>
+    <div class="store-tags">
+      <span>🏠 老渔家 ⭐4.0</span>
+      <span>🏠 渔家乐 ⭐4.3</span>
+      <span>🆕 邻海佳宴 ⭐暂无</span>
+      <span>📍 滨海新区·旅游区</span>
+    </div>
+  </div>
+</section>
+
+<!-- 三店总览 -->
+<section class="stores-showcase">
+  <div class="wrap">
+    <h2 style="font-size:24px;text-align:center;margin-bottom:24px;color:#FDF6EC;">品牌矩阵 · 三店一盘棋</h2>
+    <div class="stores-grid">
+      <div class="store-card">
+        <span class="badge old">营业中</span>
+        <h3>老渔家·海肠捞饭·本地菜</h3>
+        <p class="loc">📍 北塘凤凰街45-47</p>
+        <div class="stars">★★★★☆ 4.0</div>
+        <div class="price">¥99/人 | 海鲜·本地菜</div>
+        <p>北塘老店，海肠捞饭招牌，有稳定客群和评分基础。作为品牌流量入口，承接游客"搜海鲜→到北塘"的第一站。</p>
+      </div>
+      <div class="store-card">
+        <span class="badge merge">已迁址合并</span>
+        <h3>渔家乐海鲜·海肠捞饭·本地菜</h3>
+        <p class="loc">📍 已迁址至老渔家</p>
+        <div class="stars">★★★★☆ 4.3</div>
+        <div class="price">¥109/人 | 海鲜</div>
+        <p>评分4.3的高分店，已合并至老渔家。其评分和口碑是品牌的重要资产，可作为宣传背书：「原4.3⭐渔家乐升级入驻」。</p>
+      </div>
+      <div class="store-card">
+        <span class="badge new">装修中</span>
+        <h3>邻海佳宴海鲜酒楼</h3>
+        <p class="loc">📍 生态城海博馆旁·枫情商业广场</p>
+        <div class="stars">⭐ 暂无星级</div>
+        <div class="price">人均待定 | 海鲜酒楼</div>
+        <p>新店，海博馆旅游区核心位置。游客流量大，需从0开始建立评分和口碑。建议定位景区宴请+品质海鲜，上美团收银系统。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 品牌诊断 -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-line"></div>
+    <h2 class="section-title"><span class="num">01</span>品牌洞察 · 旅游区海鲜打法</h2>
+    <p class="section-desc">滨海新区旅游餐饮的核心逻辑：游客不追求复购，追求"不踩雷"</p>
+    <div class="card-grid">
+      <div class="card">
+        <span class="icon">🌊</span>
+        <h3>游客消费心理</h3>
+        <ul>
+          <li>外地游客选餐厅 = 先看评分，评分越高越敢进</li>
+          <li>旅游区"一生一次"消费，不在乎贵10块，怕难吃</li>
+          <li>抖音/点评/小红书是决策入口，搜到→看到→下单</li>
+          <li>家庭/情侣客为主，注重环境+体验+拍照打卡</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon">✅</span>
+        <h3>品牌现有资产</h3>
+        <ul>
+          <li>老渔家4.0⭐ + 渔家乐4.3⭐ = 品牌信任背书</li>
+          <li>"海肠捞饭"已成为北塘美食名片</li>
+          <li>北塘古镇自带游客流量</li>
+          <li>海博馆是生态城核心景点，日均客流大</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon">🎯</span>
+        <h3>核心策略</h3>
+        <ul>
+          <li><strong>老店造势，新店承接</strong>—老渔家4.0星背书，为邻海佳宴引流</li>
+          <li><strong>差异化定位</strong>—老渔家走大众实惠·邻海佳宴走品质宴请</li>
+          <li><strong>美团收银统一管理</strong>—新店全上，老店逐步接入</li>
+          <li><strong>三店会员/储值打通</strong>—游客在北塘办了储值卡，海博馆也能用</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 美团收银 -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-line"></div>
+    <h2 class="section-title"><span class="num">02</span>美团智能版收银 · 新店数字化底座</h2>
+    <p class="section-desc">邻海佳宴作为新店，一步到位上美团收银，老店后续接入</p>
+    <div class="card-grid">
+      <div class="card">
+        <span class="icon">🧾</span>
+        <h3>数电发票</h3>
+        <p>游客吃完扫码开票，电子发票自动推送到手机。海博馆景区商务宴请多，无需手写发票，合规高效。省人工、省时间、不出错。</p>
+      </div>
+      <div class="card">
+        <span class="icon">🖥️</span>
+        <h3>KDS 厨房显示系统</h3>
+        <p>前台下单→厨房大屏自动分单：凉菜屏、热菜屏、海鲜屏分开显示。高峰期不丢单不错单，海鲜菜品按优先级出餐，翻台更快。</p>
+      </div>
+      <div class="card">
+        <span class="icon">📱</span>
+        <h3>扫码点餐</h3>
+        <p>每桌二维码扫码点单。海鲜酒楼菜单长、菜品多，顾客自己慢慢挑。减少服务员等单时间，提升翻台率。支持加菜、催菜、呼叫服务。</p>
+      </div>
+      <div class="card">
+        <span class="icon">📊</span>
+        <h3>经营数据分析</h3>
+        <p>实时看菜品销量排行、高峰时段、客单价。哪个海鲜卖得最好、哪个时段人最多，数据说话，指导备货、排班和定价策略。</p>
+      </div>
+      <div class="card">
+        <span class="icon">🔗</span>
+        <h3>点评/美团自动核销</h3>
+        <p>团购验券自动同步，不用两套系统切来切去。游客在美团买的团购券，到店扫码直接核销，体验顺畅。</p>
+      </div>
+      <div class="card">
+        <span class="icon">💳</span>
+        <h3>会员储值·三店通</h3>
+        <p>手机号即会员ID，储值卡三店通用。游客在北塘老渔家充了钱，到海博馆邻海佳宴也能花。品牌一盘棋，锁客更牢固。</p>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:24px;">
+      <h4>💡 跟老板这么说</h4>
+      <p>"老板，旅游区做餐饮，最怕的就是游客体验不好给差评。美团收银这套系统，扫码点餐减少等单、KDS避免上错菜、数电发票不用手写——每个环节都在帮您减少差评风险。而且数据一目了然，哪个菜卖得好、哪个时段人多，随时在手机上就能看，不用天天盯店。"</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 老店赋能 -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-line"></div>
+    <h2 class="section-title"><span class="num">03</span>老店赋能 · 新店起势</h2>
+    <p class="section-desc">老渔家4.0⭐ + 渔家乐4.3⭐ 就是邻海佳宴最好的广告</p>
+    <div class="card-grid">
+      <div class="card">
+        <span class="icon">📣</span>
+        <h3>老店为新店背书</h3>
+        <ul>
+          <li>老渔家店内海报：「我们新店·邻海佳宴·海博馆旁·盛大开业」</li>
+          <li>渔家乐4.3星的口碑直接迁移：「原渔家乐升级品牌·邻海佳宴」</li>
+          <li>DM单附三店地图：老渔家→邻海佳宴，引导游客"北塘吃完去海博馆"</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon">🎫</span>
+        <h3>储值卡三店通用</h3>
+        <ul>
+          <li>老渔家+邻海佳宴共用会员储值体系</li>
+          <li>开业活动：在老渔家消费满200送邻海佳宴¥50代金券</li>
+          <li>游客在北塘办了卡，到海博馆还能花，提升开卡意愿</li>
+          <li>建议开业期储值：充500送100、充1000送250</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon">🔄</span>
+        <h3>老店SOP输出</h3>
+        <ul>
+          <li>老渔家成熟的菜品SOP、服务流程直接复制到新店</li>
+          <li>老员工调岗新店带新人，保证出品一致</li>
+          <li>供应链共享：海鲜采购统一渠道，降本增效</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 线上运营 -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-line"></div>
+    <h2 class="section-title"><span class="num">04</span>旅游区线上运营 · 让游客搜到你</h2>
+    <p class="section-desc">游客决策路径：打开点评/抖音 → 搜"生态城海鲜" → 看到你的店 → 下单</p>
+    <div class="card-grid">
+      <div class="card">
+        <span class="icon">⭐</span>
+        <h3>邻海佳宴冲星计划</h3>
+        <ul>
+          <li><strong>开业即申请「免费试」（霸王餐）</strong>—平台派给高权重用户，真实评价自动上星，3-5天从0到4.0+</li>
+          <li>开业前3天全场8折，引导顾客收藏打卡（不许说写好评）</li>
+          <li>星级出现后立即开启推广通，日均¥150-200</li>
+          <li><strong>核心KPI：14天冲上4.0星</strong></li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon">🎬</span>
+        <h3>抖音探店 · 旅游达人</h3>
+        <ul>
+          <li>找3-5位天津/滨海新区吃喝玩乐达人</li>
+          <li>合作方式：免费双人套餐换一条探店视频</li>
+          <li>拍摄重点：海鲜鲜活展示+海景环境+海肠捞饭招牌</li>
+          <li>发布带定位：邻海佳宴（新店） + 老渔家（老店）</li>
+          <li>话题标签：#滨海新区美食 #生态城海鲜 #海博馆美食</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon">🎯</span>
+        <h3>团购套餐矩阵</h3>
+        <table>
+          <tr><th>门店</th><th>套餐</th><th>价格</th><th>定位</th></tr>
+          <tr><td rowspan="2"><strong>邻海佳宴</strong></td><td>双人海鲜宴</td><td>¥128</td><td>引流款</td></tr>
+          <tr><td>四人海鲜大咖</td><td>¥268</td><td>主推爆款</td></tr>
+          <tr><td rowspan="2"><strong>老渔家</strong></td><td>双人海肠捞饭</td><td>¥88</td><td>引流款</td></tr>
+          <tr><td>四人海鲜套餐</td><td>¥188</td><td>爆款</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <span class="icon">📱</span>
+        <h3>推广通投放</h3>
+        <ul>
+          <li><strong>邻海佳宴</strong>：日均¥150-200，定向生态城/海博馆周边5公里，投放时段10:00-13:00 + 16:00-20:00</li>
+          <li><strong>老渔家</strong>：日均¥80-120，定向北塘/滨海新区，巩固现有客流</li>
+          <li>关键词：生态城海鲜、海博馆美食、北塘海鲜、滨海新区</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 线下体验 -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-line"></div>
+    <h2 class="section-title"><span class="num">05</span>线下体验升级 · 景区品质感</h2>
+    <p class="section-desc">游客进店的第一印象决定了会不会给好评</p>
+    <div class="card-grid">
+      <div class="card">
+        <span class="icon">🏪</span>
+        <h3>邻海佳宴·门头设计</h3>
+        <ul>
+          <li>门头突出「海鲜酒楼」「邻海佳宴」金字招牌</li>
+          <li>门口设鲜活海鲜展示区：大虾、螃蟹、海鱼现捞现做</li>
+          <li>落地窗明档厨房，让游客看到菜品制作过程</li>
+          <li>入口设打卡墙：「我在邻海佳宴·海博馆」</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon">📸</span>
+        <h3>打卡设计</h3>
+        <ul>
+          <li>每桌配特色菜品卡，印店名+二维码，引导发朋友圈</li>
+          <li>特色菜品用高颜值器皿呈现，适合拍照</li>
+          <li>「收藏打卡送甜品」— 引导收藏店铺，提升曝光</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="icon">🎁</span>
+        <h3>游客伴手礼</h3>
+        <ul>
+          <li>消费满¥300送「滨海海鲜伴手礼」（海产品小礼包）</li>
+          <li>印品牌logo，游客带回家就是一次免费广告</li>
+          <li>成本低、效果好、口碑传播</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="compliance-box">
+      <h4>⚠️ 合规红线（所有门店统一培训）</h4>
+      <p>❌ 禁止「写好评送菜品」— 违者降权处罚<br>
+      ✅ 只能说「收藏打卡送甜品」「拍照发朋友圈送小菜」「进群送饮料」<br>
+      ✅ 旅游区差评影响大，务必重视每一条评价的回复</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 话术 -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-line"></div>
+    <h2 class="section-title"><span class="num">06</span>跟老板聊的话术 · 一页纸搞定</h2>
+    <p class="section-desc">明天去谈，这套话术帮你快速拿下</p>
+
+    <div class="talk-box">
+      <div class="talk-label">💬 开场 · 聊痛点</div>
+      <p>"老板，我看了您三个店的情况。老渔家4.0星、渔家乐4.3星，评分都不错，说明您家菜品口味没问题。<br><br>
+      但现在是旅游区，游客打开手机搜「生态城海鲜」，谁评分高、谁排在前面，谁就接到客。新店邻海佳宴在海博馆旁边，位置好，但没评分就等于没曝光。<br><br>
+      我的想法是：<strong>用老店的口碑给新店背书，用美团收银把新店的运营效率拉满，再用线上推广让游客搜到您。</strong>"</p>
+    </div>
+
+    <div class="talk-box">
+      <div class="talk-label">💬 推收银 · 说价值</div>
+      <p>"邻海佳宴作为新店，我推荐直接上美团智能版收银。理由很简单——<br><br>
+      <strong>① 数电发票</strong>：游客吃完扫码开票，不用手写，省您一个人工。<br>
+      <strong>② KDS厨房显示</strong>：海鲜菜品多、做法多，系统自动分单到各个档口，不会漏菜错菜。<br>
+      <strong>③ 扫码点餐</strong>：海鲜酒楼菜单长，客人自己扫码慢慢选，翻台更快。<br>
+      <strong>④ 三店会员打通</strong>：游客在北塘老渔家充了钱，到海博馆也能花。<br><br>
+      整套系统下来，让您<strong>省人工、提效率、锁客源</strong>，三个月就回本。"</p>
+    </div>
+
+    <div class="talk-box">
+      <div class="talk-label">💬 聊营销 · 给信心</div>
+      <p>"旅游区做营销，核心就两件事：<strong>让游客搜到你，让搜到的人敢进来</strong>。<br><br>
+      <strong>让游客搜到你</strong> → 点评推广通+抖音探店+团购套餐，每天¥150-200推广费，覆盖海博馆周边5公里。<br>
+      <strong>让搜到的人敢进来</strong> → 新店14天冲4.0星，老店4.0/4.3做口碑背书，游客一看评分放心进店。<br><br>
+      三店一盘棋，老店引流新店接，这个夏天就是品牌起势的最佳时机。"</p>
+    </div>
+
+    <div class="talk-box">
+      <div class="talk-label">💬 结尾 · 促单</div>
+      <p>"老板，方案我给您做了一份完整的，线上线下都规划好了。美团收银系统现在装，还赶得上开业。<br><br>
+      要不咱们先定下来，我帮您把系统装上，开业活动也顺便策划好——<strong>一步到位，省心省力</strong>。"</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 执行节奏 -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-line"></div>
+    <h2 class="section-title"><span class="num">07</span>执行节奏表</h2>
+    <p class="section-desc">新店开业+老店同步升级</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="tag">T-20天</span>
+        <h4>签约安装</h4>
+        <p>美团收银安装调试 · KDS布线 · 数电发票开通 · 大众点评认领邻海佳宴店铺</p>
+      </div>
+      <div class="timeline-item">
+        <span class="tag">T-14天</span>
+        <h4>老店预热</h4>
+        <p>老渔家店内布置新店海报 · DM单三店地图 · 储值卡三店通用上线 · 会员体系打通</p>
+      </div>
+      <div class="timeline-item">
+        <span class="tag">T-7天</span>
+        <h4>线上铺量</h4>
+        <p>上架团购套餐 · 联系抖音达人3-5位 · 申请大众点评「免费试」 · 推广通预配置</p>
+      </div>
+      <div class="timeline-item">
+        <span class="tag">T-3天</span>
+        <h4>引爆准备</h4>
+        <p>社群倒计时发菜品实拍 · 地推海博馆周边 · 员工话术培训（收藏打卡合规）</p>
+      </div>
+      <div class="timeline-item">
+        <span class="tag">开业当天</span>
+        <h4>双店联动开业</h4>
+        <p>邻海佳宴全场8折+储值翻倍 · 老渔家消费满200送邻海佳宴¥50券 · 抖音探店视频发布</p>
+      </div>
+      <div class="timeline-item">
+        <span class="tag">第3-7天</span>
+        <h4>冲星黄金期</h4>
+        <p>免费试用户到店写评价 · 推广通开启 · 老渔家引导游客「海博馆还有我们新店」</p>
+      </div>
+      <div class="timeline-item">
+        <span class="tag">第14-30天</span>
+        <h4>口碑常态化</h4>
+        <p>邻海佳宴评分稳定4.0+ · 老渔家同步优化评价回复 · 数据复盘调整团购/推广话术</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 预算 -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-line"></div>
+    <h2 class="section-title"><span class="num">08</span>预算规划</h2>
+    <p class="section-desc">首月投入·三店联动</p>
+    <table>
+      <tr><th>项目</th><th>内容</th><th>预算</th></tr>
+      <tr><td><strong>美团收银</strong></td><td>邻海佳宴新装（收银机+KDS屏+扫码点餐+数电发票）</td><td>¥3,000-5,000（一次性）</td></tr>
+      <tr><td><strong>开业活动</strong></td><td>邻海佳宴8折让利+储值翻倍成本+霸王餐名额</td><td>¥10,000-15,000</td></tr>
+      <tr><td><strong>物料制作</strong></td><td>DM单8000张+三店海报+打卡墙+伴手礼首批</td><td>¥4,000-6,000</td></tr>
+      <tr><td><strong>线上推广</strong></td><td>推广通+抖音探店+免费试申请</td><td>¥8,000-12,000/月</td></tr>
+      <tr><td><strong>老店联动</strong></td><td>老渔家店内改造+储值卡优惠成本</td><td>¥3,000-5,000</td></tr>
+      <tr style="background:rgba(91,192,235,0.06);"><td><strong>合计</strong></td><td>首月总投入</td><td><strong>¥28,000-43,000</strong></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 09 KPI -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-line"></div>
+    <h2 class="section-title"><span class="num">09</span>KPI · 效果追踪</h2>
+    <p class="section-desc">三店联动·首月目标</p>
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="num">4.0+</div>
+        <p class="label">邻海佳宴14天冲4.0⭐</p>
+      </div>
+      <div class="kpi-card">
+        <div class="num">4.3</div>
+        <p class="label">老渔家维持4.0→提升至4.3⭐</p>
+      </div>
+      <div class="kpi-card">
+        <div class="num">2.0+</div>
+        <p class="label">邻海佳宴翻台率</p>
+      </div>
+      <div class="kpi-card">
+        <div class="num">500+</div>
+        <p class="label">三店通用会员数</p>
+      </div>
+      <div class="kpi-card">
+        <div class="num">¥25-35万</div>
+        <p class="label">三店合计月营收</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 定心丸 -->
+<section class="section" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="section-line"></div>
+    <h2 class="section-title"><span class="num">10</span>一句话定心丸</h2>
+    <div class="highlight-box" style="text-align:center;">
+      <p style="font-size:19px;line-height:1.6;color:#FDF6EC;">
+      🌊 生态城+北塘，滨海新区两大旅游板块<br>
+      <strong style="color:#5BC0EB;">老渔家4.0⭐打底 · 邻海佳宴新店起势 · 美团收银提效</strong><br>
+      老店造势新店接，这个夏天把品牌立起来！
+      </p>
+      <p style="color:#888;margin-top:14px;font-size:13px;">
+      游客来滨海新区，搜「海鲜」看到的都是你的店——这就是三店矩阵的力量。
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  <p>娄苏 · 美团智能版收银系统 出品</p>
+  <p style="margin-top:4px;">老渔家·邻海佳宴 · 全品牌运营升级方案 · 2026-07</p>
+</div>
+
+</body>
+</html>
